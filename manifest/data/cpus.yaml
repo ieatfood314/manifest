@@ -1,0 +1,84 @@
+# CPU tier list: relative 1080p gaming performance, Ryzen 7 9850X3D = 100.
+#
+# gaming: 1080p gaming score from the Tom's Hardware CPU benchmarks
+#         hierarchy (2026 refresh, RTX 5090 test bench) where available.
+#         Rows marked source: estimate were placed by hand relative to
+#         measured parts from the same family.
+# models: model tokens as they appear in PCPartPicker names, lower case.
+#         "AMD Ryzen 7 9800X3D" -> 9800x3d, "Intel Core i5-14600KF" -> 14600kf,
+#         "Intel Core Ultra 5 250K Plus" -> 250kplus.
+# socket: must match the motherboard "Socket / CPU" spec on PCPartPicker.
+# mem:    ddr5, ddr4, or either (LGA1700 boards come in both flavours).
+# power:  maximum package power in watts (PPT / PL2). Used for PSU and cooler sizing.
+
+cpus:
+  # ---- AM5 (DDR5) ----
+  - {id: r9850x3d, models: [9850x3d], vendor: amd, socket: AM5, mem: ddr5, gaming: 100.0, power: 162, cores: 8,  source: toms}
+  - {id: r9800x3d, models: [9800x3d], vendor: amd, socket: AM5, mem: ddr5, gaming: 97.0,  power: 162, cores: 8,  source: toms}
+  - {id: r9950x3d, models: [9950x3d], vendor: amd, socket: AM5, mem: ddr5, gaming: 95.7,  power: 230, cores: 16, source: toms}
+  - {id: r9900x3d, models: [9900x3d], vendor: amd, socket: AM5, mem: ddr5, gaming: 86.9,  power: 162, cores: 12, source: toms}
+  - {id: r7800x3d, models: [7800x3d], vendor: amd, socket: AM5, mem: ddr5, gaming: 85.6,  power: 162, cores: 8,  source: toms}
+  - {id: r7950x3d, models: [7950x3d], vendor: amd, socket: AM5, mem: ddr5, gaming: 83.9,  power: 162, cores: 16, source: toms}
+  - {id: r7700x3d, models: [7700x3d], vendor: amd, socket: AM5, mem: ddr5, gaming: 81.0,  power: 142, cores: 8,  source: estimate}
+  - {id: r7600x3d, models: [7600x3d], vendor: amd, socket: AM5, mem: ddr5, gaming: 80.6,  power: 88,  cores: 6,  source: toms}
+  - {id: r7900x3d, models: [7900x3d], vendor: amd, socket: AM5, mem: ddr5, gaming: 77.1,  power: 162, cores: 12, source: toms}
+  - {id: r9950x,   models: [9950x],   vendor: amd, socket: AM5, mem: ddr5, gaming: 76.9,  power: 230, cores: 16, source: toms}
+  - {id: r9700x,   models: [9700x],   vendor: amd, socket: AM5, mem: ddr5, gaming: 74.5,  power: 88,  cores: 8,  source: estimate}
+  - {id: r9900x,   models: [9900x],   vendor: amd, socket: AM5, mem: ddr5, gaming: 73.9,  power: 162, cores: 12, source: toms}
+  - {id: r9600x,   models: [9600x],   vendor: amd, socket: AM5, mem: ddr5, gaming: 72.6,  power: 88,  cores: 6,  source: toms}
+  - {id: r9600,    models: [9600],    vendor: amd, socket: AM5, mem: ddr5, gaming: 71.5,  power: 88,  cores: 6,  source: estimate}
+  - {id: r7950x,   models: [7950x],   vendor: amd, socket: AM5, mem: ddr5, gaming: 71.0,  power: 230, cores: 16, source: toms}
+  - {id: r7700x,   models: [7700x],   vendor: amd, socket: AM5, mem: ddr5, gaming: 70.6,  power: 142, cores: 8,  source: toms}
+  - {id: r7900x,   models: [7900x],   vendor: amd, socket: AM5, mem: ddr5, gaming: 69.2,  power: 230, cores: 12, source: toms}
+  - {id: r7700,    models: [7700],    vendor: amd, socket: AM5, mem: ddr5, gaming: 69.0,  power: 88,  cores: 8,  source: estimate}
+  - {id: r7900,    models: [7900],    vendor: amd, socket: AM5, mem: ddr5, gaming: 68.0,  power: 88,  cores: 12, source: estimate}
+  - {id: r7600x,   models: [7600x],   vendor: amd, socket: AM5, mem: ddr5, gaming: 67.3,  power: 142, cores: 6,  source: toms}
+  - {id: r7600,    models: [7600],    vendor: amd, socket: AM5, mem: ddr5, gaming: 66.0,  power: 88,  cores: 6,  source: estimate}
+  - {id: r7500f,   models: [7500f],   vendor: amd, socket: AM5, mem: ddr5, gaming: 64.5,  power: 88,  cores: 6,  source: estimate}
+  - {id: r8700g,   models: [8700g, 8700f], vendor: amd, socket: AM5, mem: ddr5, gaming: 57.0, power: 88, cores: 8, source: estimate}
+  - {id: r8600g,   models: [8600g],   vendor: amd, socket: AM5, mem: ddr5, gaming: 54.0,  power: 88,  cores: 6,  source: estimate}
+  - {id: r8400f,   models: [8400f],   vendor: amd, socket: AM5, mem: ddr5, gaming: 52.0,  power: 88,  cores: 6,  source: estimate}
+
+  # ---- LGA1851 (DDR5) ----
+  - {id: u270kp,   models: [270kplus],        vendor: intel, socket: LGA1851, mem: ddr5, gaming: 77.5, power: 250, cores: 24, source: toms}
+  - {id: u250kp,   models: [250kplus],        vendor: intel, socket: LGA1851, mem: ddr5, gaming: 73.3, power: 159, cores: 18, source: toms}
+  - {id: u285k,    models: [285k],            vendor: intel, socket: LGA1851, mem: ddr5, gaming: 71.8, power: 250, cores: 24, source: toms}
+  - {id: u265k,    models: [265k, 265kf],     vendor: intel, socket: LGA1851, mem: ddr5, gaming: 70.3, power: 250, cores: 20, source: toms}
+  - {id: u285,     models: [285],             vendor: intel, socket: LGA1851, mem: ddr5, gaming: 70.0, power: 182, cores: 24, source: estimate}
+  - {id: u265,     models: [265, 265f],       vendor: intel, socket: LGA1851, mem: ddr5, gaming: 68.0, power: 182, cores: 20, source: estimate}
+  - {id: u245k,    models: [245k, 245kf],     vendor: intel, socket: LGA1851, mem: ddr5, gaming: 67.1, power: 159, cores: 14, source: toms}
+  - {id: u235,     models: [235],             vendor: intel, socket: LGA1851, mem: ddr5, gaming: 63.5, power: 121, cores: 14, source: estimate}
+  - {id: u225,     models: [225, 225f],       vendor: intel, socket: LGA1851, mem: ddr5, gaming: 62.5, power: 121, cores: 10, source: toms}
+
+  # ---- LGA1700 (DDR5 or DDR4 boards) ----
+  - {id: i14900k,  models: [14900k, 14900kf, 14900ks], vendor: intel, socket: LGA1700, mem: either, gaming: 78.2, power: 253, cores: 24, source: toms}
+  - {id: i13900k,  models: [13900k, 13900kf, 13900ks], vendor: intel, socket: LGA1700, mem: either, gaming: 76.8, power: 253, cores: 24, source: toms}
+  - {id: i14700k,  models: [14700k, 14700kf], vendor: intel, socket: LGA1700, mem: either, gaming: 76.4, power: 253, cores: 20, source: toms}
+  - {id: i13700k,  models: [13700k, 13700kf], vendor: intel, socket: LGA1700, mem: either, gaming: 75.8, power: 253, cores: 16, source: toms}
+  - {id: i14900,   models: [14900, 14900f],   vendor: intel, socket: LGA1700, mem: either, gaming: 75.0, power: 219, cores: 24, source: estimate}
+  - {id: i14700,   models: [14700, 14700f],   vendor: intel, socket: LGA1700, mem: either, gaming: 74.0, power: 219, cores: 20, source: estimate}
+  - {id: i13700,   models: [13700, 13700f],   vendor: intel, socket: LGA1700, mem: either, gaming: 73.0, power: 219, cores: 16, source: estimate}
+  - {id: i14600k,  models: [14600k, 14600kf], vendor: intel, socket: LGA1700, mem: either, gaming: 72.8, power: 181, cores: 14, source: toms}
+  - {id: i13600k,  models: [13600k, 13600kf], vendor: intel, socket: LGA1700, mem: either, gaming: 70.9, power: 181, cores: 14, source: toms}
+  - {id: i12900k,  models: [12900k, 12900kf, 12900ks], vendor: intel, socket: LGA1700, mem: either, gaming: 68.0, power: 241, cores: 16, source: estimate}
+  - {id: i14500,   models: [14500],           vendor: intel, socket: LGA1700, mem: either, gaming: 66.0, power: 154, cores: 14, source: estimate}
+  - {id: i12700k,  models: [12700k, 12700kf], vendor: intel, socket: LGA1700, mem: either, gaming: 65.8, power: 190, cores: 12, source: toms}
+  - {id: i13500,   models: [13500],           vendor: intel, socket: LGA1700, mem: either, gaming: 64.0, power: 154, cores: 14, source: estimate}
+  - {id: i12700,   models: [12700, 12700f],   vendor: intel, socket: LGA1700, mem: either, gaming: 63.0, power: 180, cores: 12, source: estimate}
+  - {id: i12600k,  models: [12600k, 12600kf], vendor: intel, socket: LGA1700, mem: either, gaming: 60.8, power: 150, cores: 10, source: toms}
+  - {id: i14400,   models: [14400, 14400f],   vendor: intel, socket: LGA1700, mem: either, gaming: 58.0, power: 148, cores: 10, source: toms}
+  - {id: i13400,   models: [13400, 13400f],   vendor: intel, socket: LGA1700, mem: either, gaming: 56.0, power: 148, cores: 10, source: estimate}
+  - {id: i12400,   models: [12400, 12400f, 12500, 12600], vendor: intel, socket: LGA1700, mem: either, gaming: 53.0, power: 117, cores: 6, source: estimate}
+  - {id: i14100,   models: [14100, 14100f, 13100, 13100f, 12100, 12100f], vendor: intel, socket: LGA1700, mem: either, gaming: 44.0, power: 89, cores: 4, source: estimate}
+
+  # ---- AM4 (DDR4) ----
+  - {id: r5800x3d, models: [5800x3d],          vendor: amd, socket: AM4, mem: ddr4, gaming: 68.0, power: 142, cores: 8,  source: estimate}
+  - {id: r5700x3d, models: [5700x3d],          vendor: amd, socket: AM4, mem: ddr4, gaming: 65.0, power: 142, cores: 8,  source: estimate}
+  - {id: r5950x,   models: [5950x],            vendor: amd, socket: AM4, mem: ddr4, gaming: 58.5, power: 142, cores: 16, source: estimate}
+  - {id: r5900x,   models: [5900x, 5900xt],    vendor: amd, socket: AM4, mem: ddr4, gaming: 58.0, power: 142, cores: 12, source: estimate}
+  - {id: r5800x,   models: [5800x, 5800xt],    vendor: amd, socket: AM4, mem: ddr4, gaming: 57.0, power: 142, cores: 8,  source: estimate}
+  - {id: r5700x,   models: [5700x],            vendor: amd, socket: AM4, mem: ddr4, gaming: 56.0, power: 88,  cores: 8,  source: estimate}
+  - {id: r5600x,   models: [5600x, 5600xt],    vendor: amd, socket: AM4, mem: ddr4, gaming: 55.0, power: 88,  cores: 6,  source: estimate}
+  - {id: r5600,    models: [5600, 5600t],      vendor: amd, socket: AM4, mem: ddr4, gaming: 54.0, power: 88,  cores: 6,  source: estimate}
+  - {id: r5700,    models: [5700],             vendor: amd, socket: AM4, mem: ddr4, gaming: 50.0, power: 88,  cores: 8,  source: estimate}
+  - {id: r5500,    models: [5500],             vendor: amd, socket: AM4, mem: ddr4, gaming: 47.0, power: 88,  cores: 6,  source: estimate}

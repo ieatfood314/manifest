@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manifest</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='2' width='12' height='12' fill='none' stroke='%23e8e6e1' stroke-width='1.5'/%3E%3Cpath d='M5 6h6M5 8h6M5 10h4' stroke='%23e8e6e1'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <span class="mark">▣</span>
+      <span class="word">MANIFEST</span>
+      <span class="sub">PC part list generator</span>
+    </div>
+    <button id="data-pill" class="pill" type="button" title="Price data status">loading…</button>
+  </header>
+
+  <main class="layout">
+    <form id="form" class="panel controls" autocomplete="off">
+      <h2>Mission parameters</h2>
+
+      <label class="field big">
+        <span>Budget</span>
+        <div class="money"><span class="cur" id="currency">$</span><input id="budget" name="budget" type="number" min="300" step="50" value="1600" required></div>
+      </label>
+
+      <div class="row2">
+        <label class="field">
+          <span>Memory</span>
+          <select name="ram_gb">
+            <option value="16">16 GB</option>
+            <option value="32" selected>32 GB</option>
+            <option value="48">48 GB</option>
+            <option value="64">64 GB</option>
+            <option value="96">96 GB</option>
+            <option value="128">128 GB</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Storage</span>
+          <select name="storage_gb">
+            <option value="500">500 GB</option>
+            <option value="1000" selected>1 TB</option>
+            <option value="2000">2 TB</option>
+            <option value="4000">4 TB</option>
+            <option value="8000">8 TB</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row2">
+        <label class="field">
+          <span>Resolution</span>
+          <select name="resolution">
+            <option value="1080">1080p</option>
+            <option value="1440" selected>1440p</option>
+            <option value="2160">4K</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Case size</span>
+          <select name="form_factor">
+            <option value="atx" selected>ATX</option>
+            <option value="matx">Micro ATX</option>
+            <option value="itx">Mini ITX</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row2">
+        <label class="field">
+          <span>Case colour</span>
+          <select name="case_color">
+            <option value="any" selected>Any</option>
+            <option value="black">Black</option>
+            <option value="white">White</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Case style</span>
+          <select name="case_style">
+            <option value="any" selected>Any</option>
+            <option value="airflow">Airflow</option>
+            <option value="showcase">Showcase</option>
+            <option value="quiet">Quiet</option>
+            <option value="compact">Compact</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Specific case</span>
+        <select name="case_id" id="case-select"><option value="">Cheapest that fits the filters</option></select>
+      </label>
+
+      <div class="row2">
+        <label class="field">
+          <span>Extra fans</span>
+          <select name="extra_fans">
+            <option value="0" selected>None</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="6">6</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" name="premium_fans"> Premium fans</label>
+      </div>
+
+      <details class="more">
+        <summary>Advanced</summary>
+
+        <div class="row2">
+          <label class="field">
+            <span>GPU brand</span>
+            <select name="gpu_vendor">
+              <option value="any" selected>Any</option>
+              <option value="nvidia">NVIDIA</option>
+              <option value="amd">AMD</option>
+              <option value="intel">Intel</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>CPU brand</span>
+            <select name="cpu_vendor">
+              <option value="any" selected>Any</option>
+              <option value="amd">AMD</option>
+              <option value="intel">Intel</option>
+            </select>
+          </label>
+        </div>
+
+        <fieldset class="field">
+          <span>Platforms</span>
+          <div class="chips">
+            <label><input type="checkbox" name="platforms" value="AM5" checked> AM5</label>
+            <label><input type="checkbox" name="platforms" value="LGA1851" checked> LGA1851</label>
+            <label><input type="checkbox" name="platforms" value="LGA1700" checked> LGA1700</label>
+            <label><input type="checkbox" name="platforms" value="AM4" checked> AM4</label>
+          </div>
+        </fieldset>
+
+        <label class="check"><input type="checkbox" name="wifi"> Motherboard needs Wi-Fi</label>
+
+        <label class="field">
+          <span>Ray tracing weight <output id="rt-out">20%</output></span>
+          <input type="range" name="rt_weight" min="0" max="1" step="0.05" value="0.2">
+        </label>
+        <label class="field">
+          <span>NVIDIA feature bonus <output id="nv-out">0%</output></span>
+          <input type="range" name="nvidia_bonus" min="0" max="25" step="1" value="0">
+          <small>Counts DLSS and friends as extra performance.</small>
+        </label>
+        <label class="field">
+          <span>Value tolerance <output id="vt-out">2%</output></span>
+          <input type="range" name="value_tolerance" min="0" max="15" step="0.5" value="2">
+          <small>Give up this much fps to save money. 0 spends the whole budget.</small>
+        </label>
+      </details>
+
+      <button class="go" type="submit">Generate list</button>
+    </form>
+
+    <section class="panel results" id="results">
+      <div class="empty">
+        <p>Set a budget and hit <b>Generate list</b>.</p>
+        <p class="dim">The GPU and CPU are chosen together for the most frames per dollar. Storage, power supply, cooler and case come off the tier lists.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="status">
+    <div class="dialog-head">
+      <h2>Price data</h2>
+      <button type="button" class="x" data-close>×</button>
+    </div>
+    <div id="status-body"></div>
+  </dialog>
+
+  <template id="tpl-build">
+    <div class="summary">
+      <div class="stat"><span class="k">Total</span><span class="v" data-total></span><span class="d" data-left></span></div>
+      <div class="stat"><span class="k">Est. fps</span><span class="v" data-fps></span><span class="d" data-limit></span></div>
+      <div class="stat"><span class="k">Tier</span><span class="v" data-tier></span><span class="d" data-res></span></div>
+    </div>
+    <p class="balance" data-balance></p>
+    <table class="parts">
+      <thead><tr><th>Part</th><th>Selection</th><th class="num">Price</th></tr></thead>
+      <tbody data-parts></tbody>
+      <tfoot><tr><td></td><td>Total</td><td class="num" data-total2></td></tr></tfoot>
+    </table>
+    <ul class="notes" data-notes></ul>
+    <div class="actions">
+      <button type="button" data-act="pcpp">Create PCPartPicker list</button>
+      <button type="button" data-act="md">Copy as Reddit table</button>
+      <button type="button" data-act="links">Copy links</button>
+    </div>
+    <p class="list-result" data-list></p>
+    <h3>Alternatives</h3>
+    <table class="alts">
+      <thead><tr><th>CPU</th><th>GPU</th><th class="num">fps</th><th class="num">Price</th><th></th></tr></thead>
+      <tbody data-alts></tbody>
+    </table>
+  </template>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

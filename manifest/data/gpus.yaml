@@ -1,0 +1,66 @@
+# GPU tier list: relative gaming performance, RTX 5090 = 100.
+#
+# raster: [1080p, 1440p, 4K] rasterization scores from the Tom's Hardware
+#         GPU benchmarks hierarchy (2026 retest, native res, no upscaling).
+# rt:     1440p ray tracing score from the same source.
+# power:  typical board power in watts (used for PSU sizing).
+# chipset: the "Chipset" spec exactly as PCPartPicker lists it.
+#          Matching ignores case and a trailing "8GB"/"12GB"/"16GB".
+# vram:   only needed when one chipset name covers several memory sizes.
+# source: toms = measured by Tom's Hardware, estimate = interpolated by hand.
+#
+# Edit freely. A card that isn't listed here is never picked; check the
+# "Unmatched parts" panel in the web UI to see what the scraper found that
+# this file doesn't cover.
+
+gpus:
+  - {id: rtx5090,    chipset: GeForce RTX 5090,       vendor: nvidia, raster: [100.0, 100.0, 100.0], rt: 100.0, power: 575, source: toms}
+  - {id: rtx4090,    chipset: GeForce RTX 4090,       vendor: nvidia, raster: [90.1, 85.7, 80.4],    rt: 87.0,  power: 450, source: toms}
+  - {id: rtx5080,    chipset: GeForce RTX 5080,       vendor: nvidia, raster: [81.9, 76.7, 69.8],    rt: 73.4,  power: 360, source: toms}
+  - {id: rx7900xtx,  chipset: Radeon RX 7900 XTX,     vendor: amd,    raster: [79.3, 73.1, 63.7],    rt: 50.1,  power: 355, source: toms}
+  - {id: rtx4080s,   chipset: GeForce RTX 4080 SUPER, vendor: nvidia, raster: [78.0, 70.9, 62.6],    rt: 68.9,  power: 320, source: toms}
+  - {id: rtx4080,    chipset: GeForce RTX 4080,       vendor: nvidia, raster: [77.2, 70.3, 60.9],    rt: 67.8,  power: 320, source: toms}
+  - {id: rtx5070ti,  chipset: GeForce RTX 5070 Ti,    vendor: nvidia, raster: [76.2, 69.8, 61.9],    rt: 65.7,  power: 300, source: toms}
+  - {id: rx9070xt,   chipset: Radeon RX 9070 XT,      vendor: amd,    raster: [76.9, 69.7, 59.4],    rt: 55.1,  power: 304, source: toms}
+  - {id: rx7900xt,   chipset: Radeon RX 7900 XT,      vendor: amd,    raster: [71.3, 64.6, 54.0],    rt: 43.1,  power: 315, source: toms}
+  - {id: rtx4070tis, chipset: GeForce RTX 4070 Ti SUPER, vendor: nvidia, raster: [69.3, 62.1, 52.8], rt: 59.5,  power: 285, source: toms}
+  - {id: rx9070,     chipset: Radeon RX 9070,         vendor: amd,    raster: [69.1, 62.1, 52.1],    rt: 47.2,  power: 220, source: toms}
+  - {id: rtx3090ti,  chipset: GeForce RTX 3090 Ti,    vendor: nvidia, raster: [64.7, 59.7, 53.5],    rt: 51.8,  power: 450, source: toms}
+  - {id: rtx4070ti,  chipset: GeForce RTX 4070 Ti,    vendor: nvidia, raster: [66.3, 58.6, 48.6],    rt: 54.8,  power: 285, source: toms}
+  - {id: rtx5070,    chipset: GeForce RTX 5070,       vendor: nvidia, raster: [65.1, 57.6, 49.0],    rt: 51.1,  power: 250, source: toms}
+  - {id: rx7900gre,  chipset: Radeon RX 7900 GRE,     vendor: amd,    raster: [63.0, 55.5, 45.0],    rt: 36.0,  power: 260, source: estimate}
+  - {id: rtx3090,    chipset: GeForce RTX 3090,       vendor: nvidia, raster: [60.3, 54.7, 47.9],    rt: 47.0,  power: 350, source: toms}
+  - {id: rtx4070s,   chipset: GeForce RTX 4070 SUPER, vendor: nvidia, raster: [62.2, 54.5, 44.4],    rt: 43.2,  power: 220, source: toms}
+  - {id: rx6950xt,   chipset: Radeon RX 6950 XT,      vendor: amd,    raster: [60.5, 53.5, 43.6],    rt: 32.6,  power: 335, source: toms}
+  - {id: rtx3080ti,  chipset: GeForce RTX 3080 Ti,    vendor: nvidia, raster: [58.7, 53.3, 46.0],    rt: 45.8,  power: 350, source: toms}
+  - {id: rx9070gre,  chipset: Radeon RX 9070 GRE,     vendor: amd,    raster: [59.2, 51.8, 41.8],    rt: 37.0,  power: 220, source: toms}
+  - {id: rx7800xt,   chipset: Radeon RX 7800 XT,      vendor: amd,    raster: [58.1, 50.7, 40.7],    rt: 33.3,  power: 263, source: toms}
+  - {id: rx6900xt,   chipset: Radeon RX 6900 XT,      vendor: amd,    raster: [57.4, 50.2, 40.5],    rt: 31.8,  power: 300, source: toms}
+  - {id: rtx3080,    chipset: GeForce RTX 3080,       vendor: nvidia, raster: [54.8, 49.0, 39.6],    rt: 34.4,  power: 320, source: toms}
+  - {id: rx6800xt,   chipset: Radeon RX 6800 XT,      vendor: amd,    raster: [54.9, 47.6, 38.1],    rt: 29.4,  power: 300, source: toms}
+  - {id: rtx4070,    chipset: GeForce RTX 4070,       vendor: nvidia, raster: [54.7, 46.5, 37.2],    rt: 38.3,  power: 200, source: toms}
+  - {id: rtx5060ti16, chipset: GeForce RTX 5060 Ti,   vram: 16, vendor: nvidia, raster: [51.6, 43.9, 36.3], rt: 38.6, power: 180, source: toms}
+  - {id: rx7700xt,   chipset: Radeon RX 7700 XT,      vendor: amd,    raster: [50.5, 43.4, 34.3],    rt: 25.1,  power: 245, source: toms}
+  - {id: rx6800,     chipset: Radeon RX 6800,         vendor: amd,    raster: [49.0, 42.5, 34.0],    rt: 25.0,  power: 250, source: estimate}
+  - {id: rtx5060ti8, chipset: GeForce RTX 5060 Ti,    vram: 8,  vendor: nvidia, raster: [49.3, 41.0, 25.4], rt: 26.3, power: 180, source: toms}
+  - {id: rx9060xt16, chipset: Radeon RX 9060 XT,      vram: 16, vendor: amd,    raster: [48.2, 40.2, 31.7], rt: 30.8, power: 160, source: toms}
+  - {id: rtx3070ti,  chipset: GeForce RTX 3070 Ti,    vendor: nvidia, raster: [46.4, 40.0, 23.5],    rt: 27.5,  power: 290, source: toms}
+  - {id: rx9060xt8,  chipset: Radeon RX 9060 XT,      vram: 8,  vendor: amd,    raster: [45.7, 37.3, 26.8], rt: 20.1, power: 150, source: toms}
+  - {id: rtx4060ti16, chipset: GeForce RTX 4060 Ti,   vram: 16, vendor: nvidia, raster: [43.8, 36.2, 28.2], rt: 32.5, power: 165, source: toms}
+  - {id: rtx5060,    chipset: GeForce RTX 5060,       vendor: nvidia, raster: [43.4, 35.8, 19.6],    rt: 24.4,  power: 145, source: toms}
+  - {id: rtx3070,    chipset: GeForce RTX 3070,       vendor: nvidia, raster: [42.8, 34.8, 23.6],    rt: 26.0,  power: 220, source: toms}
+  - {id: rtx4060ti8, chipset: GeForce RTX 4060 Ti,    vram: 8,  vendor: nvidia, raster: [43.2, 35.2, 21.5], rt: 25.5, power: 160, source: toms}
+  - {id: rx6750xt,   chipset: Radeon RX 6750 XT,      vendor: amd,    raster: [40.8, 34.4, 26.7],    rt: 18.9,  power: 250, source: toms}
+  - {id: rx6700xt,   chipset: Radeon RX 6700 XT,      vendor: amd,    raster: [38.9, 32.5, 25.3],    rt: 17.9,  power: 230, source: toms}
+  - {id: rtx3060ti,  chipset: GeForce RTX 3060 Ti,    vendor: nvidia, raster: [36.4, 30.5, 17.5],    rt: 22.2,  power: 200, source: toms}
+  - {id: arcb580,    chipset: Arc B580,               vendor: intel,  raster: [35.1, 30.3, 24.9],    rt: 22.9,  power: 190, source: toms}
+  - {id: rx7600xt,   chipset: Radeon RX 7600 XT,      vendor: amd,    raster: [36.5, 30.0, 23.1],    rt: 18.0,  power: 190, source: toms}
+  - {id: rtx4060,    chipset: GeForce RTX 4060,       vendor: nvidia, raster: [35.1, 28.4, 15.7],    rt: 21.1,  power: 115, source: toms}
+  - {id: rx7600,     chipset: Radeon RX 7600,         vendor: amd,    raster: [34.3, 27.2, 16.6],    rt: 9.3,   power: 165, source: toms}
+  - {id: rtx5050,    chipset: GeForce RTX 5050,       vendor: nvidia, raster: [34.0, 27.1, 15.4],    rt: 18.5,  power: 130, source: toms}
+  - {id: arcb570,    chipset: Arc B570,               vendor: intel,  raster: [31.1, 26.5, 17.7],    rt: 12.9,  power: 150, source: toms}
+  - {id: rtx3060,    chipset: GeForce RTX 3060,       vram: 12, vendor: nvidia, raster: [30.2, 25.0, 20.0], rt: 20.6, power: 170, source: toms}
+  - {id: rx6650xt,   chipset: Radeon RX 6650 XT,      vendor: amd,    raster: [31.5, 25.0, 17.1],    rt: 9.1,   power: 180, source: toms}
+  - {id: rx6600xt,   chipset: Radeon RX 6600 XT,      vendor: amd,    raster: [30.8, 24.3, 15.6],    rt: 9.0,   power: 160, source: toms}
+  - {id: rx6600,     chipset: Radeon RX 6600,         vendor: amd,    raster: [25.5, 20.5, 13.1],    rt: 7.6,   power: 132, source: toms}
+  - {id: rtx3050,    chipset: GeForce RTX 3050,       vram: 8, vendor: nvidia, raster: [21.9, 17.8, 11.4],    rt: 12.5,  power: 130, source: toms}

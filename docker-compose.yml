@@ -1,0 +1,16 @@
+services:
+  manifest:
+    build: .
+    image: manifest:latest
+    container_name: manifest
+    restart: unless-stopped
+    # Bind to your Tailscale IP to keep it off the LAN, e.g. "100.x.y.z:8044:8044"
+    ports:
+      - "${MANIFEST_BIND:-0.0.0.0}:${MANIFEST_PORT:-8044}:8044"
+    env_file:
+      - .env
+    volumes:
+      - ./var:/data
+      # Tier lists are read live from the repo, so edits apply without a rebuild.
+      - ./manifest/data:/app/manifest/data:ro
+    shm_size: "1gb"

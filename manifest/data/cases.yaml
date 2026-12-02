@@ -1,0 +1,47 @@
+# Curated cases. Only cases listed here are picked, because PCPartPicker's
+# list view doesn't expose GPU clearance or cooler height.
+#
+# match:   regex on the PCPartPicker product name (case-insensitive)
+# exclude: optional regex that must not match (e.g. RGB or special editions)
+# size:    atx | matx | itx  -> the largest motherboard the case takes
+# gpu_mm:  maximum graphics card length
+# cooler_mm: maximum air cooler height
+# rad:     largest radiator supported (top or front), 0 if none
+# fans:    number of fans included
+# style:   airflow | showcase | quiet | compact
+#
+# Clearances are from manufacturer spec sheets, rounded down a little.
+# Colour and price come from the scraped listing, so one rule covers every
+# colourway of a case.
+
+cases:
+  # ---- ATX ----
+  - {id: xtpro_ultra, name: Phanteks XT PRO ULTRA, match: 'Phanteks XT PRO ULTRA', size: atx, gpu_mm: 410, cooler_mm: 184, rad: 360, fans: 4, style: airflow}
+  - {id: xtpro,       name: Phanteks XT PRO,       match: 'Phanteks XT PRO\b(?! ULTRA)', size: atx, gpu_mm: 410, cooler_mm: 184, rad: 360, fans: 0, style: airflow}
+  - {id: air903max,   name: Montech AIR 903 MAX,   match: 'Montech AIR 903 MAX', size: atx, gpu_mm: 400, cooler_mm: 180, rad: 360, fans: 4, style: airflow}
+  - {id: air903base,  name: Montech AIR 903 BASE,  match: 'Montech AIR 903 BASE', size: atx, gpu_mm: 400, cooler_mm: 180, rad: 360, fans: 2, style: airflow}
+  - {id: montechxr,   name: Montech XR,            match: 'Montech XR\b', size: atx, gpu_mm: 400, cooler_mm: 175, rad: 360, fans: 3, style: showcase}
+  - {id: h5flow24,    name: NZXT H5 Flow (2024),   match: 'NZXT H5 Flow (RGB )?\(2024\)', size: atx, gpu_mm: 365, cooler_mm: 165, rad: 280, fans: 2, style: airflow}
+  - {id: lancool207,  name: Lian Li Lancool 207,   match: 'Lian Li Lancool 207\b(?! Digital)', size: atx, gpu_mm: 375, cooler_mm: 170, rad: 360, fans: 4, style: airflow}
+  - {id: lancool216,  name: Lian Li LANCOOL 216,   match: 'Lian Li LANCOOL 216\b', exclude: 'Controller', size: atx, gpu_mm: 390, cooler_mm: 180, rad: 360, fans: 3, style: airflow}
+  - {id: lancool217,  name: Lian Li LANCOOL 217,   match: 'Lian Li LANCOOL 217', size: atx, gpu_mm: 400, cooler_mm: 180, rad: 360, fans: 5, style: airflow}
+  - {id: popair,      name: Fractal Design Pop Air, match: 'Fractal Design Pop Air\b', size: atx, gpu_mm: 405, cooler_mm: 170, rad: 280, fans: 3, style: airflow}
+  - {id: north,       name: Fractal Design North,  match: 'Fractal Design North\b(?! XL)', size: atx, gpu_mm: 355, cooler_mm: 170, rad: 360, fans: 2, style: quiet}
+  - {id: c4000d,      name: Corsair 4000D Airflow, match: 'Corsair 4000D Airflow$|Corsair FRAME 4000D', size: atx, gpu_mm: 360, cooler_mm: 170, rad: 360, fans: 2, style: airflow}
+  - {id: c3500x,      name: Corsair 3500X,         match: 'Corsair 3500X( ARGB)?$', size: atx, gpu_mm: 400, cooler_mm: 170, rad: 360, fans: 0, style: showcase}
+  - {id: o11evo,      name: Lian Li O11 Dynamic EVO, match: 'Lian Li O11 Dynamic EVO$', size: atx, gpu_mm: 420, cooler_mm: 165, rad: 360, fans: 0, style: showcase}
+  - {id: hytey60,     name: HYTE Y60,              match: 'HYTE Y60( Snow White)?$', size: atx, gpu_mm: 375, cooler_mm: 160, rad: 280, fans: 3, style: showcase}
+  - {id: hytey70,     name: HYTE Y70,              match: 'HYTE Y70$', size: atx, gpu_mm: 420, cooler_mm: 180, rad: 360, fans: 0, style: showcase}
+  - {id: meshify2c,   name: Fractal Design Meshify 2 Compact, match: 'Fractal Design Meshify 2 Compact( TG Light Tint)?$', size: atx, gpu_mm: 360, cooler_mm: 169, rad: 280, fans: 3, style: airflow}
+
+  # ---- Micro ATX ----
+  - {id: a3matx,      name: Lian Li A3-mATX,       match: 'Lian Li A3-mATX', size: matx, gpu_mm: 410, cooler_mm: 165, rad: 360, fans: 0, style: compact}
+  - {id: jonsbod31,   name: Jonsbo D31 MESH,       match: 'Jonsbo D31 MESH', size: matx, gpu_mm: 400, cooler_mm: 168, rad: 360, fans: 0, style: compact}
+  - {id: ap201,       name: Asus Prime AP201,      match: 'Asus Prime AP201', size: matx, gpu_mm: 338, cooler_mm: 170, rad: 360, fans: 1, style: compact}
+  - {id: air100,      name: Montech AIR 100 ARGB,  match: 'Montech AIR 100 (ARGB|LITE)', size: matx, gpu_mm: 330, cooler_mm: 161, rad: 240, fans: 4, style: airflow}
+  - {id: popminiair,  name: Fractal Design Pop Mini Air, match: 'Fractal Design Pop Mini Air', size: matx, gpu_mm: 405, cooler_mm: 170, rad: 280, fans: 3, style: airflow}
+  - {id: xtm3,        name: Phanteks XT M3,        match: 'Phanteks XT M3', size: matx, gpu_mm: 365, cooler_mm: 175, rad: 360, fans: 0, style: compact}
+
+  # ---- Mini ITX ----
+  - {id: nr200pv2,    name: Cooler Master NR200P V2, match: 'Cooler Master (MasterBox )?NR200P V[23]', size: itx, gpu_mm: 330, cooler_mm: 155, rad: 280, fans: 2, style: compact}
+  - {id: nr200,       name: Cooler Master MasterBox NR200, match: 'Cooler Master MasterBox NR200$', size: itx, gpu_mm: 330, cooler_mm: 155, rad: 280, fans: 2, style: compact}

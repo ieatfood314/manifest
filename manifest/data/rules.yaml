@@ -1,0 +1,65 @@
+# Generator rules. Every number the generator uses lives here.
+
+# A build's tier comes from its graphics card's 1440p raster score.
+build_tiers:
+  high: 60     # 1440p score >= 60  (RTX 5070 Ti / RX 9070 XT class and up)
+  mid: 38      # 1440p score >= 38  (RTX 5060 Ti / RX 9060 XT 16GB class and up)
+               # anything lower is "low"
+
+# Minimum SPL PSU grade per build tier.
+psu_min_grade:
+  high: A-
+  mid: B
+  low: C
+
+# Allowed SSD tiers per build tier, best first. The cheapest drive from the
+# allowed tiers wins, so a cheap A-tier drive can beat a pricier B-tier one.
+ssd_tiers:
+  high: [S, A]
+  mid: [A, B]
+  low: [B, C]
+
+# PSU sizing: (cpu max power + gpu board power + rest_of_system) * headroom,
+# rounded up to the next standard size. A size is allowed to come up 2% short.
+psu_sizing:
+  rest_of_system_w: 100
+  headroom: 1.2
+  sizes: [450, 550, 650, 750, 850, 1000, 1200, 1300, 1600]
+  min_w: 550
+
+# Memory kit requirements. Two-stick kits only.
+memory:
+  ddr5:
+    high: {min_speed: 6000, max_cas: 30}
+    mid:  {min_speed: 6000, max_cas: 36}
+    low:  {min_speed: 5600, max_cas: 40}
+  ddr4:
+    high: {min_speed: 3600, max_cas: 18}
+    mid:  {min_speed: 3200, max_cas: 16}
+    low:  {min_speed: 3200, max_cas: 18}
+
+# Motherboard chipsets allowed per socket. "heavy" applies when the CPU's
+# max power is above heavy_cpu_w; those CPUs skip entry chipsets with weak VRMs.
+motherboard:
+  brands: ['asus', 'msi', 'gigabyte', 'asrock', 'nzxt']
+  heavy_cpu_w: 170
+  chipsets:
+    AM5:     {normal: [A620, B650, B650E, B840, B850, X670, X670E, X870, X870E], heavy: [B650, B650E, B850, X670, X670E, X870, X870E]}
+    AM4:     {normal: [A520, B450, B550, X570], heavy: [B550, X570]}
+    LGA1700: {normal: [H610, B660, B760, H670, H770, Z690, Z790], heavy: [B760, Z690, Z790]}
+    LGA1851: {normal: [H810, B860, Z890], heavy: [B860, Z890]}
+  # AM4 boards older than these need a BIOS update for Ryzen 5000. Skipped.
+  avoid_patterns: ['A320', 'B350', 'X370', 'H510', 'B560', 'Z590']
+
+# Frame-rate model. Scores are scaled into rough fps so CPU and GPU limits
+# can be compared:  gpu_fps = gpu_score/100 * gpu_top_fps[res]
+#                   cpu_fps = cpu_score/100 * cpu_top_fps
+# The build's fps is a soft minimum of the two (higher sharpness = harder
+# bottleneck).
+perf_model:
+  gpu_top_fps: {1080: 204, 1440: 167, 2160: 111}   # RTX 5090, Tom's 2026 averages
+  cpu_top_fps: 240                                  # Ryzen 7 9850X3D, CPU-limited
+  sharpness: 4
+
+# Brands left out of automatic picks for any category (lower case).
+blocked_brands: []

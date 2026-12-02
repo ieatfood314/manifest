@@ -1,0 +1,260 @@
+# PSU tier list, mapped from SPL's PSU Tier List (psutierlist.org).
+#
+# Each rule is a case-insensitive regular expression tested against the
+# PCPartPicker product name. The first rule that matches wins, so put
+# specific rules above general ones. Optional filters:
+#   min_w / max_w  wattage range the rule applies to (PCPartPicker "Wattage" spec)
+#   eff            list of allowed 80+ ratings (bronze, silver, gold, platinum, titanium)
+#   exclude        regex that must NOT match the name
+# tier is SPL's grade: A+, A, A-, B+, B, B-, C+, C, C-, D, E, F.
+# A PSU that matches no rule is never picked.
+#
+# PCPartPicker names are short and usually omit the year, so some rules
+# assume the current revision. When in doubt the rule uses the lower grade.
+
+rules:
+  # ---------------- Corsair ----------------
+  - {match: '^Corsair (AX|AX-?i)\d*', tier: A+}
+  - {match: '^Corsair HX\d+i?\b', tier: A+}
+  - {match: '^Corsair RM\d+x SHIFT', tier: A+}
+  - {match: '^Corsair RM\d+x \(2018\)', tier: A}
+  - {match: '^Corsair RM\d+x', tier: A+}
+  - {match: '^Corsair RM\d+e', tier: B+}
+  - {match: '^Corsair RM\d+\b', tier: B+}
+  - {match: '^Corsair SF-?L?\d+', tier: A}
+  - {match: '^Corsair TX\d+', tier: B}
+  - {match: '^Corsair CX\d+M', tier: C+, min_w: 550}
+  - {match: '^Corsair CX', tier: C, min_w: 650}
+  - {match: '^Corsair (CX|CV|VS)', tier: D}
+
+  # ---------------- Seasonic ----------------
+  - {match: '^Sea[Ss]onic (FOCUS )?GX V4|^SeaSonic Focus GX V4', tier: A-}
+  - {match: '^SeaSonic FOCUS GX.*ATX ?3', tier: A-}
+  - {match: '^SeaSonic FOCUS (GX|GM|PX|Plus)', tier: A}
+  - {match: '^SeaSonic FOCUS SGX', tier: B-}
+  - {match: '^SeaSonic FOCUS SPX', tier: B-}
+  - {match: '^SeaSonic VERTEX', tier: A-}
+  - {match: '^SeaSonic PRIME (TX|Titanium).*(1300|1600)', tier: A+}
+  - {match: '^SeaSonic PRIME (TX|Titanium)', tier: A-}
+  - {match: '^SeaSonic PRIME (PX|Platinum)-?1600', tier: A}
+  - {match: '^SeaSonic PRIME (PX|Platinum)', tier: A-, min_w: 850}
+  - {match: '^SeaSonic PRIME (PX|Platinum)', tier: A}
+  - {match: '^SeaSonic PRIME (GX|Gold)', tier: A-, min_w: 850}
+  - {match: '^SeaSonic PRIME (GX|Gold)', tier: A}
+  - {match: '^SeaSonic CORE (GX|GM|GC)', tier: B-}
+  - {match: '^SeaSonic G12 (GC|GM)', tier: C+}
+  - {match: '^SeaSonic B12', tier: C}
+  - {match: '^SeaSonic (S12III|A12)', tier: F}
+
+  # ---------------- MSI ----------------
+  - {match: '^MSI MEG Ai\d+P', tier: A+}
+  - {match: '^MSI MEG Ai-?T', tier: C}
+  - {match: '^MSI MPG A\d*GS', tier: A}
+  - {match: '^MSI MPG A\d*GF', tier: A}
+  - {match: '^MSI MPG A\d*G\b', tier: A}
+  - {match: '^MSI (MAG )?A\d*GL', tier: B+, min_w: 1000}
+  - {match: '^MSI (MAG )?A\d*GL', tier: B}
+  - {match: '^MSI (MAG )?A\d*GN', tier: B}
+  - {match: '^MSI (MAG )?A\d*G PCIE5', tier: A}
+  - {match: '^MSI MAG A\d*B(E|N)\b', tier: C}
+  - {match: '^MSI MAG A\d*BNL', tier: F}
+  - {match: '^MSI MAG A\d*DN', tier: E}
+
+  # ---------------- Montech ----------------
+  - {match: '^Montech TITAN (GOLD|G)\b', tier: A+}
+  - {match: '^Montech TITAN (PLA|PLATINUM)', tier: A-}
+  - {match: '^Montech CENTURY G5', tier: B+}
+  - {match: '^Montech CENTURY II', tier: B}
+  - {match: '^Montech CENTURY (Mini|SFX)', tier: C}
+  - {match: '^Montech CENTURY\b', tier: C+, min_w: 850}
+  - {match: '^Montech CENTURY\b', tier: B}
+  - {match: '^Montech (APX|GAMMA)', tier: C}
+  - {match: '^Montech (AP|BETA|ALPHA)', tier: E}
+
+  # ---------------- Super Flower ----------------
+  - {match: '^Super Flower LEADEX VII', tier: A+}
+  - {match: '^Super Flower LEADEX VI', tier: A-}
+  - {match: '^Super Flower LEADEX V\b', tier: A-}
+  - {match: '^Super Flower Leadex III Gold UP', tier: E, min_w: 1000}
+  - {match: '^Super Flower Leadex III Gold UP', tier: A}
+  - {match: '^Super Flower Leadex III', tier: A-}
+  - {match: '^Super Flower Leadex (Titanium)', tier: A+}
+  - {match: '^Super Flower Leadex (Platinum)', tier: A}
+  - {match: '^Super Flower Leadex (II|Gold)', tier: A-}
+  - {match: '^Super Flower COMBAT FG', tier: B-}
+  - {match: '^Super Flower COMBAT', tier: B}
+  - {match: '^Super Flower LEGION', tier: B}
+  - {match: '^Super Flower Zillion', tier: F}
+
+  # ---------------- be quiet! ----------------
+  - {match: '^be quiet! Dark Power Pro', tier: A+}
+  - {match: '^be quiet! Dark Power', tier: A}
+  - {match: '^be quiet! Straight Power 11', tier: A}
+  - {match: '^be quiet! Pure Power 12 M', tier: A}
+  - {match: '^be quiet! Power Zone 2', tier: B+}
+  - {match: '^be quiet! Pure Power 11 FM', tier: A, min_w: 850}
+  - {match: '^be quiet! Pure Power 11 FM', tier: B+}
+  - {match: '^be quiet! Pure Power 11', tier: B}
+  - {match: '^be quiet! SFX[- ]L Power', tier: B}
+  - {match: '^be quiet! SFX Power 3', tier: C}
+  - {match: '^be quiet! System Power 10', tier: E}
+  - {match: '^be quiet! System Power', tier: C-}
+
+  # ---------------- Thermaltake ----------------
+  - {match: '^Thermaltake Toughpower GF3 (TT Premium|Premium)', tier: A, min_w: 1350}
+  - {match: '^Thermaltake Toughpower GF3 (TT Premium|Premium|Snow)', tier: A+}
+  - {match: '^Thermaltake Toughpower GF3', tier: A}
+  - {match: '^Thermaltake Toughpower GF A3', tier: B-}
+  - {match: '^Thermaltake Toughpower GF2', tier: A-}
+  - {match: '^Thermaltake Toughpower GF1', tier: A}
+  - {match: '^Thermaltake Toughpower PF3', tier: A-}
+  - {match: '^Thermaltake Toughpower PF1', tier: A-, min_w: 1050}
+  - {match: '^Thermaltake Toughpower PF1', tier: B+}
+  - {match: '^Thermaltake Toughpower iRGB PLUS', tier: A-}
+  - {match: '^Thermaltake Toughpower GX2', tier: C+}
+  - {match: '^Thermaltake Toughpower GX1', tier: C}
+  - {match: '^Thermaltake Smart BM3', tier: C}
+  - {match: '^Thermaltake Smart BM2', tier: C+}
+  - {match: '^Thermaltake (Smart BX1|Smart BM1)', tier: E}
+  - {match: '^Thermaltake (Smart RGB|Smart DPS G Bronze)', tier: D}
+  - {match: '^Thermaltake (TR2 S|Litepower|Smart SE|Smart White)', tier: F}
+
+  # ---------------- Cooler Master ----------------
+  - {match: '^Cooler Master X Silent', tier: A+}
+  - {match: '^Cooler Master XG\d* ?(Plus)?', tier: A+}
+  - {match: '^Cooler Master V\d* ?Gold V2|^Cooler Master V Gold V2', tier: A+}
+  - {match: '^Cooler Master V\d* ?SFX (Gold|Platinum)|^Cooler Master V SFX', tier: A}
+  - {match: '^Cooler Master V\d* ?Platinum V2|^Cooler Master V Platinum V2', tier: A-}
+  - {match: '^Cooler Master V\d* Platinum', tier: A}
+  - {match: '^Cooler Master MWE Gold.*V3', tier: B+}
+  - {match: '^Cooler Master MWE Gold.*V2', tier: B+}
+  - {match: '^Cooler Master MWE Gold', tier: B}
+  - {match: '^Cooler Master MWE Bronze.*V3.*230V', tier: D}
+  - {match: '^Cooler Master MWE Bronze.*V3', tier: B+}
+  - {match: '^Cooler Master MWE (Bronze|White).*230V', tier: C}
+  - {match: '^Cooler Master MWE (Bronze|White) V2', tier: B}
+  - {match: '^Cooler Master GX (II|III)? ?Gold', tier: B+}
+  - {match: '^Cooler Master G Gold', tier: B-}
+  - {match: '^Cooler Master (Elite|MasterWatt Lite|B V2)', tier: E}
+
+  # ---------------- NZXT ----------------
+  - {match: '^NZXT C\d+ \((2023|2024)\)|^NZXT C1200|^NZXT C1500', tier: A+, eff: [gold, platinum]}
+  - {match: '^NZXT C\d+ \(2022\)', tier: A, eff: [gold]}
+  - {match: '^NZXT C\d* ?\(2019\)|^NZXT C\d+$', tier: A, eff: [gold]}
+  - {match: '^NZXT C', tier: C+, eff: [bronze]}
+  - {match: '^NZXT E\d+', tier: A}
+
+  # ---------------- Lian Li ----------------
+  - {match: '^Lian Li EDGE', tier: A}
+  - {match: '^Lian Li SP\s?850', tier: F}
+  - {match: '^Lian Li SP', tier: B}
+
+  # ---------------- ASUS ----------------
+  - {match: '^Asus ROG THOR', tier: A}
+  - {match: '^Asus ROG LOKI', tier: A}
+  - {match: '^Asus ROG[- ]STRIX.*1200P', tier: B+}
+  - {match: '^Asus ROG[- ]STRIX', tier: A-}
+  - {match: '^Asus TUF Gaming \d+G', tier: B}
+  - {match: '^Asus TUF Gaming B', tier: B}
+  - {match: '^Asus Prime AP-\d+G', tier: B+}
+
+  # ---------------- ADATA / XPG ----------------
+  - {match: '^ADATA XPG CORE ?REACTOR II VE', tier: A}
+  - {match: '^ADATA XPG (CORE ?REACTOR|CYBERCORE|FUSION)', tier: A+}
+  - {match: '^ADATA XPG KYBER', tier: B-}
+  - {match: '^ADATA XPG PYLON', tier: C+}
+  - {match: '^ADATA XPG PROBE', tier: E}
+
+  # ---------------- ASRock ----------------
+  - {match: '^ASRock Taichi', tier: A+}
+  - {match: '^ASRock Phantom Gaming', tier: A}
+  - {match: '^ASRock Steel Legend', tier: B+}
+
+  # ---------------- FSP / Sparkle ----------------
+  - {match: '^FSP Group Hydro (PTM X PRO|Ti PRO)', tier: A+}
+  - {match: '^FSP Group Hydro PTM PRO', tier: A}
+  - {match: '^FSP Group Hydro (G|GT) PRO', tier: A}
+  - {match: '^FSP Group VITA GM', tier: B+}
+  - {match: '^FSP Group Hydro (GE|GD|PRO|M PRO|MX)', tier: C}
+  - {match: '^FSP Group Dagger Pro', tier: F}
+
+  # ---------------- Deepcool ----------------
+  - {match: '^Deepcool PX\d*G', tier: A+}
+  - {match: '^Deepcool PX\d*P', tier: A}
+  - {match: '^Deepcool PQ\d*M', tier: A}
+  - {match: '^Deepcool PQ\d*G', tier: A-, min_w: 1000}
+  - {match: '^Deepcool PQ\d*G', tier: C+}
+  - {match: '^Deepcool PN\d*M', tier: B-, min_w: 1000}
+  - {match: '^Deepcool PN\d*M', tier: B}
+  - {match: '^Deepcool PN\d*D', tier: B-}
+  - {match: '^Deepcool PK\d*D', tier: C}
+  - {match: '^Deepcool PL\d*D', tier: C-}
+  - {match: '^Deepcool PF\d*', tier: E}
+
+  # ---------------- EVGA ----------------
+  - {match: '^EVGA SuperNOVA \d+ (G6|P6|G7)', tier: A}
+  - {match: '^EVGA SuperNOVA \d+ (G2|P2|T2|G2L)\b', tier: A}
+  - {match: '^EVGA SuperNOVA \d+ G3', tier: A-}
+  - {match: '^EVGA SuperNOVA \d+ (G5|P5|P\+)', tier: B+}
+  - {match: '^EVGA SuperNOVA \d+ (GA|GM|PQ)', tier: B}
+  - {match: '^EVGA SuperNOVA \d+ GT', tier: B-}
+  - {match: '^EVGA SuperNOVA \d+ G\+', tier: B, min_w: 850}
+  - {match: '^EVGA SuperNOVA \d+ G\+', tier: B-}
+  - {match: '^EVGA \d+ GQ', tier: B, min_w: 850}
+  - {match: '^EVGA \d+ GQ', tier: C}
+  - {match: '^EVGA \d+ GE', tier: B+}
+  - {match: '^EVGA \d+ GD', tier: C}
+  - {match: '^EVGA \d+ B5', tier: B}
+  - {match: '^EVGA \d+ (BQ|BP)', tier: C}
+  - {match: '^EVGA \d+ (BR|BA|B3)', tier: C-}
+  - {match: '^EVGA \d+ (N1|W1|W2|W3|BV)', tier: F}
+
+  # ---------------- Antec ----------------
+  - {match: '^Antec High Current Gamer PRO', tier: A}
+  - {match: '^Antec High Current Gamer', tier: A}
+  - {match: '^Antec Signature', tier: A-}
+  - {match: '^Antec NE\d+G M', tier: A}
+  - {match: '^Antec Earthwatts Gold Pro', tier: A-}
+  - {match: '^Antec GSK', tier: B}
+  - {match: '^Antec CSK', tier: E}
+
+  # ---------------- Gigabyte ----------------
+  - {match: '^Gigabyte UD\d*GM PG5', tier: C+, min_w: 1000}
+  - {match: '^Gigabyte UD\d+GM\b(?! PG5)', tier: B+}
+  - {match: '^Gigabyte AORUS P\d*\s?GM|^Gigabyte AORUS P GM', tier: B+}
+  - {match: '^Gigabyte (P\d+GM|P-GM)', tier: F}
+
+  # ---------------- SilverStone ----------------
+  - {match: '^Silverstone HELA', tier: A}
+  - {match: '^Silverstone Extreme \d+R Platinum', tier: A}
+  - {match: '^Silverstone DA\d+R', tier: B+}
+  - {match: '^Silverstone Strider Platinum S', tier: B-}
+  - {match: '^Silverstone Strider Platinum', tier: B+}
+  - {match: '^Silverstone SX700-PT', tier: B}
+  - {match: '^Silverstone (Essential|ET|Strider ST-E)', tier: E}
+
+  # ---------------- Others ----------------
+  - {match: '^Cougar POLAR', tier: A}
+  - {match: '^Cougar GEX', tier: B}
+  - {match: '^Cougar (VTE|ATLAS)', tier: C-}
+  - {match: '^Fractal Design Ion\+? ?2? ?Platinum', tier: A}
+  - {match: '^Fractal Design Ion (Gold)', tier: A-}
+  - {match: '^Fractal Design Ion SFX', tier: A}
+  - {match: '^Fractal Design Anode', tier: C}
+  - {match: '^Phanteks AMP V2', tier: A}
+  - {match: '^Phanteks AMP GH Platinum', tier: A}
+  - {match: '^Phanteks AMP GH', tier: B}
+  - {match: '^Phanteks AMP', tier: A-}
+  - {match: '^Phanteks Revolt SFX', tier: B-}
+  - {match: '^Razer Katana', tier: A}
+  - {match: '^Vetroo GV1000', tier: A}
+  - {match: '^1st Player NGDP|^1STPLAYER NGDP', tier: A-}
+  - {match: '^GAMDIAS HELIOS P2', tier: B+}
+  - {match: '^GAMDIAS (KRATOS|ASTRAPE)', tier: E}
+  - {match: '^SAMA (GT|XF|Armor)', tier: C}
+  - {match: '^SAMA XM', tier: B+}
+  - {match: '^Segotep', tier: F}
+  - {match: '^SHARKOON Rebel P20', tier: B-}
+  - {match: '^Xigmatek Fury', tier: B+}
+  - {match: '^Zalman TeraMax II', tier: B, max_w: 850}
+  - {match: '^(GameMax|Apevia|Apex|CoolMax|Logisys|Raidmax|Kolink|Xilence)', tier: F}

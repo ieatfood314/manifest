@@ -1,0 +1,106 @@
+# SSD tier list for NVMe M.2 2280 drives.
+#
+# Tiers, using the hardware criteria the common community SSD tier lists use:
+#   S  PCIe 5.0, TLC NAND, DRAM cache. The fastest consumer drives.
+#   A  PCIe 4.0 (or DRAM-less 5.0) TLC with DRAM, or the best HMB drives.
+#      The sensible pick for any serious build.
+#   B  PCIe 4.0 DRAM-less TLC (HMB), or older PCIe 3.0 TLC with DRAM.
+#      Fine for games, slower under long sustained writes.
+#   C  QLC NAND, or drives with variable "NAND lottery" parts.
+#      Cheap capacity. Only picked for budget builds.
+#   D  Not recommended at all. Never picked.
+#
+# Rules are case-insensitive regexes on the PCPartPicker product name; the
+# first match wins. Heatsink variants match the same rule as the bare drive.
+# A drive that matches no rule is never picked.
+
+rules:
+  # ---------------- S ----------------
+  - {match: 'Samsung 9100 PRO', tier: S}
+  - {match: 'Crucial T7(00|05|10)\b', tier: S}
+  - {match: 'WD_BLACK SN8100|Western Digital.*SN8100', tier: S}
+  - {match: 'Sabrent Rocket 5\b', tier: S}
+  - {match: 'Kingston FURY Renegade G5', tier: S}
+  - {match: 'Corsair MP700 PRO', tier: S}
+  - {match: 'Corsair MP700\b(?! Elite)', tier: S}
+  - {match: 'SK Hynix Platinum P51', tier: S}
+  - {match: 'Lexar (Professional )?NM1090', tier: S}
+  - {match: 'Seagate FireCuda 540', tier: S}
+  - {match: 'TEAMGROUP T-Force (Cardea )?Z540', tier: S}
+  - {match: 'Gigabyte AORUS Gen5', tier: S}
+  - {match: 'ADATA LEGEND 970', tier: S}
+  - {match: 'Micron 4600', tier: S}
+
+  # ---------------- A ----------------
+  - {match: 'Samsung 990 Pro', tier: A}
+  - {match: 'Samsung 980 Pro', tier: A}
+  - {match: 'WD_Black SN850X|Western Digital.*SN850X', tier: A}
+  - {match: 'Western Digital (WD_)?Black SN850\b', tier: A}
+  - {match: 'SK Hynix Platinum P41|Solidigm P44 Pro', tier: A}
+  - {match: 'Kingston (KC3000|Fury Renegade)\b', tier: A}
+  - {match: 'Crucial T500', tier: A}
+  - {match: 'Crucial P510', tier: A}
+  - {match: 'Crucial P5 Plus', tier: A}
+  - {match: 'Seagate FireCuda 530', tier: A}
+  - {match: 'Corsair MP600 PRO', tier: A}
+  - {match: 'Corsair MP700 Elite', tier: A}
+  - {match: 'Lexar NM790', tier: A}
+  - {match: 'Lexar (Professional )?NM800 ?PRO', tier: A}
+  - {match: 'Acer Predator GM7000', tier: A}
+  - {match: 'Netac NV7000\b(?!-t)', tier: A}
+  - {match: 'Sabrent Rocket 4 Plus', tier: A}
+  - {match: 'ADATA LEGEND 960|ADATA XPG GAMMIX S70 Blade|ADATA LEGEND 900', tier: A}
+  - {match: 'TEAMGROUP T-FORCE (GA PRO|G70 PRO)|TEAMGROUP T-Force Cardea A440|TEAMGROUP A440\b', tier: A}
+  - {match: 'Fikwot FN955', tier: A}
+  - {match: 'Gigabyte AORUS Gen4 7300', tier: A}
+  - {match: 'MSI SPATIUM M480 PRO', tier: A}
+  - {match: 'PNY XLR8 CS3140', tier: A}
+  - {match: 'Patriot Viper VP4300\b(?! Lite)', tier: A}
+  - {match: 'KIOXIA EXCERIA PRO', tier: A}
+
+  # ---------------- B ----------------
+  - {match: 'WD_BLACK SN7100|Western Digital.*SN7100', tier: B}
+  - {match: 'Western Digital Black SN770\b|WD_BLACK SN770\b', tier: B}
+  - {match: 'Western Digital.*Blue SN580|Western Digital.*SN580', tier: B}
+  - {match: 'Western Digital.*Blue SN5000|Western Digital.*SN5000', tier: B}
+  - {match: 'Samsung 990 EVO', tier: B}
+  - {match: 'Samsung 970 Evo Plus|Samsung 970 Pro', tier: B}
+  - {match: 'Samsung 980\b(?! Pro)', tier: B}
+  - {match: 'SK Hynix Gold P31', tier: B}
+  - {match: 'TEAMGROUP MP44\b(?![LQS])|TEAMGROUP T-FORCE G50', tier: B}
+  - {match: 'Lexar NM7[01]0', tier: B}
+  - {match: 'Corsair MP600 (ELITE|GS)\b', tier: B}
+  - {match: 'Acer Predator GM7\b(?!000)', tier: B}
+  - {match: 'Patriot (Viper VP4300 Lite|P400\b(?! Lite))', tier: B}
+  - {match: 'Silicon Power (UD90|US75|XS70)', tier: B}
+  - {match: 'ADATA LEGEND (800|850|860)\b|ADATA LEGEND 850 LITE', tier: B}
+  - {match: 'KIOXIA EXCERIA PLUS G3|KIOXIA EXCERIA G2', tier: B}
+  - {match: 'Crucial P3 Plus', tier: C}
+  - {match: 'Crucial P5\b', tier: B}
+  - {match: 'Kingston A2000', tier: B}
+  - {match: 'Inland Performance Plus', tier: A}
+  - {match: 'Inland (TN446|TN436|TN470)', tier: B}
+  - {match: 'Klevv CRAS C9[123]0', tier: B}
+  - {match: 'MSI SPATIUM M(450|461|470|482|570|580)', tier: B}
+  - {match: 'Nextorage G-Series', tier: A}
+
+  # ---------------- C ----------------
+  - {match: 'Crucial P310', tier: C}
+  - {match: 'Crucial P3\b', tier: C}
+  - {match: 'Kingston NV[123]\b', tier: C}
+  - {match: 'Solidigm P41 Plus|Intel 6[67]0p', tier: C}
+  - {match: 'Corsair MP600 CORE', tier: C}
+  - {match: 'Sabrent Rocket Q', tier: C}
+  - {match: 'TEAMGROUP MP44[LQS]|TEAMGROUP MP33|TEAMGROUP (Z440 Lite|A440 Lite)', tier: C}
+  - {match: 'Patriot P(300|310|320|400 Lite)', tier: C}
+  - {match: 'Western Digital.*(SN350|SN3000|Green)', tier: C}
+  - {match: 'Western Digital.*(Blue SN5[57]0)', tier: B}
+  - {match: 'Lexar (NQ\d+|NM6[012]0|PLAY)', tier: C}
+  - {match: 'Silicon Power (A55|A60|P34A60)', tier: C}
+  - {match: 'Inland (QN|TN32)', tier: C}
+  - {match: 'Samsung 860|Samsung 870', tier: C}
+  - {match: 'PNY CS(1030|2130|2140|2230|2240|2241)', tier: C}
+  - {match: 'FanXiang', tier: C}
+
+  # ---------------- D ----------------
+  - {match: 'Leven|Timetec|Intenso|KingSpec|Titanium Micro|NEMIX|XOC|Pioneer', tier: D}

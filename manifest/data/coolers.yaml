@@ -1,0 +1,18 @@
+# Curated CPU coolers. The generator always adds a cooler (stock coolers are
+# loud and many CPUs ship without one) and picks the cheapest entry that:
+#   - can handle the CPU's max power (capacity_w >= cpu power * 0.9)
+#   - fits the case (height_mm <= case cooler_mm, or radiator <= case rad)
+#   - supports the socket
+#
+# capacity_w is a conservative sustained-load figure, not the box rating.
+
+coolers:
+  - {id: ax120rse,  name: Thermalright Assassin X 120 Refined SE, match: 'Thermalright Assassin X 120 R(efined)? SE', type: air, height_mm: 148, capacity_w: 140, sockets: [AM4, AM5, LGA1700, LGA1851]}
+  - {id: ak400,     name: Deepcool AK400,              match: 'Deepcool AK400\b(?! (Digital|Zero Dark))', type: air, height_mm: 155, capacity_w: 170, sockets: [AM4, AM5, LGA1700, LGA1851]}
+  - {id: freezer36, name: ARCTIC Freezer 36,           match: 'ARCTIC Freezer 36( CO)?$', type: air, height_mm: 159, capacity_w: 180, sockets: [AM4, AM5, LGA1700, LGA1851]}
+  - {id: a620prose, name: ID-COOLING FROZN A620 PRO SE, match: 'ID-COOLING FROZN A620 PRO SE$', type: air, height_mm: 157, capacity_w: 220, sockets: [AM4, AM5, LGA1700, LGA1851]}
+  - {id: pa120se,   name: Thermalright Peerless Assassin 120 SE, match: 'Thermalright Peerless Assassin 120 SE( ARGB| WHITE.*)?$', type: air, height_mm: 155, capacity_w: 230, sockets: [AM4, AM5, LGA1700, LGA1851]}
+  - {id: ps120se,   name: Thermalright Phantom Spirit 120 SE, match: 'Thermalright Phantom Spirit 120 SE( ARGB| WHITE.*)?$', type: air, height_mm: 154, capacity_w: 240, sockets: [AM4, AM5, LGA1700, LGA1851]}
+  - {id: ps120evo,  name: Thermalright Phantom Spirit 120 EVO, match: 'Thermalright Phantom Spirit 120 EVO', type: air, height_mm: 157, capacity_w: 250, sockets: [AM4, AM5, LGA1700, LGA1851]}
+  - {id: lf3pro240, name: ARCTIC Liquid Freezer III Pro 240, match: 'ARCTIC Liquid Freezer III Pro( A-RGB)?( 240)?$', type: aio, rad: 240, capacity_w: 250, sockets: [AM4, AM5, LGA1700, LGA1851], size_spec: 240}
+  - {id: lf3pro360, name: ARCTIC Liquid Freezer III Pro 360, match: 'ARCTIC Liquid Freezer III Pro( A-RGB)?( 360)?$', type: aio, rad: 360, capacity_w: 300, sockets: [AM4, AM5, LGA1700, LGA1851], size_spec: 360}

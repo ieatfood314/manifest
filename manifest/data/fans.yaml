@@ -1,0 +1,15 @@
+# Curated case fans, used when you ask for extra fans.
+# count: fans per product (packs). The generator picks the option with the
+# lowest total price for the number of fans you asked for.
+# premium: only used when "premium fans" is ticked.
+
+fans:
+  - {id: p12pst,     name: ARCTIC P12 PWM PST,   match: 'ARCTIC P12 (PWM )?PST( CO)?$', size: 120, count: 1}
+  - {id: p12pst5,    name: ARCTIC P12 PST 5-Pack, match: 'ARCTIC P12 (PWM )?PST 5-Pack', size: 120, count: 5}
+  - {id: p12pro,     name: ARCTIC P12 Pro,       match: 'ARCTIC P12 Pro$', size: 120, count: 1}
+  - {id: p12pro5,    name: ARCTIC P12 Pro 5-Pack, match: 'ARCTIC P12 Pro 5-Pack', size: 120, count: 5}
+  - {id: tlc12c,     name: Thermalright TL-C12C, match: 'Thermalright TL-C12C( X3)?\b', size: 120, count: 1}
+  - {id: m25g2_3,    name: Phanteks M25 Gen2 3-Pack, match: 'Phanteks M25G2-120.*3-Pack', size: 120, count: 3}
+  - {id: m25_120,    name: Phanteks M25-120 PWM, match: 'Phanteks M25-120 PWM$', size: 120, count: 1}
+  - {id: nfa12x25g2, name: Noctua NF-A12x25 G2 PWM, match: 'Noctua NF-A12x25 G2 PWM$', size: 120, count: 1, premium: true}
+  - {id: t30,        name: Phanteks T30-120,     match: 'Phanteks T30-120', size: 120, count: 1, premium: true}
