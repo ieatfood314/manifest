@@ -456,7 +456,7 @@ def describe(b: dict, req: BuildRequest, fan_pick: dict | None, fan_packs: int, 
         _line("Motherboard", b["board"], f"{b['board']['chipset']}, {b['board']['spec']['form_factor'].upper()}"
               + (", Wi-Fi" if b["board"]["wifi"] else "")),
         _line("Memory", b["ram"], f"{ram['total_gb']} GB {ram['ddr'].upper()}-{ram['speed']} CL{ram['cas']}"),
-        _line("Storage", ssd, f"tier {ssd['tier']} SSD, {ssd['spec']['capacity_gb'] // 1000 if ssd['spec']['capacity_gb'] >= 1000 else ssd['spec']['capacity_gb']}"
+        _line("Storage", ssd, f"tier {ssd['tier']} ({ssd.get('tier_why') or 'Manifest SSD rules'}), {ssd['spec']['capacity_gb'] // 1000 if ssd['spec']['capacity_gb'] >= 1000 else ssd['spec']['capacity_gb']}"
               + (" TB" if ssd['spec']['capacity_gb'] >= 1000 else " GB") + f", {ssd['spec']['interface']}"),
         _line("Video Card", b["gpu"], f"{gt['chipset']}: {gt['raster'][RESOLUTIONS[req.resolution]]:.0f}/100 raster at {req.resolution}p"
               + (f", {gpu_len} mm" if gpu_len else "")),

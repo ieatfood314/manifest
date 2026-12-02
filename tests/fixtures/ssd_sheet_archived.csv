@@ -1,0 +1,9 @@
+DEPRECATED,3/24/2026,,,,,,,,,,,
+Brand,Model,Interface,Form Factor,Capacities,Controller,Configuration,DRAM,HMB,NAND,Layers,Categories,Notes
+ADATA,Legend 960/Max,x4 PCIe 4.0/NVMe,M.2,1-4TB,SMI SM2264,,Yes,,TLC,,High-End NVMe,Max: heatsink
+ADATA,SX8200 Pro/S11 Pro,x4 PCIe 3.0/NVMe,M.2,,SMI SM2262EN,,Yes,,TLC,,Mid-Range NVMe,S11 Heatsink
+ADATA,SX6000,x2 PCIe 2.0/NVMe,M.2,,Realtek RTS5760,,Yes,,TLC,,Garbage,"Overheats, Obsolete"
+ADATA,SU630/SU635,SATA/AHCI,2.5,,Maxio,,No,,QLC,,Entry-Level SATA,
+Samsung,990 Pro,x4 PCIe 4.0/NVMe,M.2,,Pascal,,Yes,,TLC,,High-End NVMe,
+Samsung,970 EVO Plus,x4 PCIe 3.0/NVMe,M.2,,Phoenix,,Yes,,TLC,,Mid-Range NVMe,
+Crucial,P3,x4 PCIe 3.0/NVMe,M.2,,Phison E13T,,No,,QLC,,Entry-Level NVMe,

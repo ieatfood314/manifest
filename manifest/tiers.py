@@ -207,7 +207,7 @@ def _note_unmatched(bucket: dict, key: str, product: dict) -> None:
         entry["min_price"] = price
 
 
-def build_catalog(tiers: TierData, products_by_category: dict[str, list[dict]]) -> Catalog:
+def build_catalog(tiers: TierData, products_by_category: dict[str, list[dict]], ssd_sheet=None) -> Catalog:
     cat = Catalog()
     rules = tiers.rules
     brands = set(b.lower() for b in rules["motherboard"]["brands"])
@@ -263,11 +263,18 @@ def build_catalog(tiers: TierData, products_by_category: dict[str, list[dict]]) 
             elif category == "internal-hard-drive":
                 if spec["kind"] != "SSD" or not spec["nvme"] or not spec["m2_2280"] or not spec["capacity_gb"]:
                     continue
-                rule = tiers.match_ssd(p["name"])
-                if rule and rule["tier"] != "D":
-                    cat.ssds.append(_part(p, spec=spec, tier=rule["tier"]))
+                entry = ssd_sheet.match(p["name"]) if ssd_sheet is not None else None
+                if entry:
+                    tier, why = entry.tier, f"NewMaxx sheet: {entry.brand} {entry.model}, {entry.category}"
+                    if entry.nand:
+                        why += f", {entry.nand}"
+                else:
+                    rule = tiers.match_ssd(p["name"])
+                    tier, why = (rule["tier"], "Manifest SSD rules") if rule else (None, None)
+                if tier and tier != "D":
+                    cat.ssds.append(_part(p, spec=spec, tier=tier, tier_why=why))
                     matched += 1
-                elif not rule:
+                elif tier is None:
                     _note_unmatched(unmatched["internal-hard-drive"], p["name"], p)
 
             elif category == "power-supply":

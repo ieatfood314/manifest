@@ -3,7 +3,7 @@
 A self-hosted PC part list generator. You give it a budget and a few preferences, and it gives you a complete, compatible PCPartPicker list:
 
 - **GPU and CPU are picked together**, using real benchmark data, to get the most frames for the money at your resolution.
-- **Everything else comes off tier lists.** Storage from an SSD tier list, the power supply from SPL's PSU tier list, plus curated coolers, cases and fans. The tier you get depends on how high-end the build is.
+- **Everything else comes off tier lists.** Storage from NewMaxx's SSD spreadsheet, the power supply from SPL's PSU tier list, plus curated coolers, cases and fans. The tier you get depends on how high-end the build is.
 - **Prices are live.** A Playwright scraper crawls PCPartPicker (Canada by default) once a day and stores the results in SQLite.
 - **One click makes a real PCPartPicker list** (experimental), or you can copy the list as a Reddit table.
 
@@ -41,7 +41,7 @@ For each candidate case, every CPU and GPU pair is costed as a complete build:
 | Motherboard | Cheapest board with the right socket, memory type and size for the case. Big CPUs (over 170 W) skip entry chipsets like A620 and H610. Optional Wi-Fi filter. |
 | Memory | Cheapest 2-stick kit at your capacity that meets the tier's speed rule (DDR5-6000 CL30 for high-end, for example). |
 | Cooler | Cheapest curated cooler rated for the CPU's power that fits the case. Always added. |
-| SSD | Cheapest drive from the allowed SSD tiers at your capacity: S/A for high-end, A/B for mid, B/C for low-end. |
+| SSD | Cheapest drive from the allowed SSD tiers at your capacity: S/A for high-end, A/B for mid, B/C for low-end. Tiers come from NewMaxx's SSD spreadsheet (see below). |
 | PSU | Sized from CPU + GPU power with 20% headroom, then the cheapest unit that meets the SPL grade for the build: A- for high-end, B for mid, C for low-end. |
 | Case | Cheapest curated case matching your size, colour and style, or the one you pin. |
 
@@ -53,6 +53,22 @@ The **Alternatives** table shows the best build for other CPU and GPU pairs. **V
 
 The build's tier (high, mid or low) comes from the GPU's 1440p score and decides the SSD, PSU and memory rules. All thresholds are in `manifest/data/rules.yaml`.
 
+## SSD tiers from NewMaxx's spreadsheet
+
+Manifest downloads NewMaxx's SSD spreadsheets as CSV on startup (if the cached copy is over 12 hours old) and at the start of every scrape, and caches them in `./var/ssd-sheets/`. A failed download keeps the cached copy. Drive names from PCPartPicker are matched against each sheet's Brand and Model columns, and the sheet's category becomes the tier:
+
+| Sheet category | Manifest tier |
+|---|---|
+| Gen5 Flagship | S |
+| Flagship, Gen5 Mid-Grade | A |
+| Mid-Grade | B |
+| Entry-Level | C |
+| Trash | D (never picked) |
+
+Two sheets are checked in order. The [current spreadsheet](https://docs.google.com/spreadsheets/d/1ExFofRZOk9BP2-gp0jtMHPmnStkHlkG_3KmqQNgwyBc/) comes first. The [archived spreadsheet](https://docs.google.com/spreadsheets/d/1B27_j9NDPU3cNlj2HKcrfpJKHkOf-Oi1DbuuQva2gT4/), which NewMaxx deprecated on March 24, 2026, fills in older drives the new one dropped. Its categories map the same way (High-End NVMe is A, Mid-Range NVMe is B, Entry-Level NVMe is C, Garbage is D). SATA and USB rows are ignored. Drives neither sheet covers fall back to `manifest/data/ssds.yaml`. Each SSD line in a build says which source set its tier.
+
+Change the sheets with `SSD_SHEETS` (comma-separated sheet IDs or URLs, first match wins). Re-download them now with `python -m manifest sheets`.
+
 ## Tier data
 
 Everything the generator knows lives in YAML under `manifest/data/`:
@@ -62,7 +78,7 @@ Everything the generator knows lives in YAML under `manifest/data/`:
 | `gpus.yaml` | GPU scores (Tom's Hardware 2026 hierarchy), board power, PCPartPicker chipset names |
 | `cpus.yaml` | CPU gaming scores (Tom's Hardware 2026), socket, memory type, max power |
 | `psus.yaml` | SPL PSU tier list as name-matching rules |
-| `ssds.yaml` | SSD tier list as name-matching rules |
+| `ssds.yaml` | Fallback SSD rules for drives the spreadsheets don't cover |
 | `cases.yaml` | Curated cases with GPU clearance, cooler height, radiator support, included fans |
 | `coolers.yaml` | Curated coolers with sustained power capacity |
 | `fans.yaml` | Curated case fans and packs |
@@ -90,6 +106,7 @@ Set these in `.env`:
 | `SCRAPER_HEADLESS` | `false` | The container runs a real Chromium on a virtual display, which gets past Cloudflare far more often than headless mode |
 | `SCRAPER_PROXY` | empty | Optional proxy for the browser |
 | `SCRAPER_CATEGORIES` | all | Comma-separated subset of categories to crawl |
+| `SSD_SHEETS` | NewMaxx current, then archived | Google Sheet IDs or URLs for SSD tiers, in priority order |
 | `MANIFEST_PORT` | `8044` | Port |
 
 Data (SQLite database and the browser profile with its Cloudflare cookies) lives in `./var`.
@@ -104,6 +121,7 @@ python -m manifest scrape            # one full scrape in the foreground
 python -m manifest scrape cpu memory # just some categories
 python -m manifest demo              # reload the demo price snapshot
 python -m manifest unmatched         # parts the tier files don't cover
+python -m manifest sheets            # re-download the SSD spreadsheets
 python -m manifest generate 1800     # quick text build for a budget
 ```
 
@@ -139,7 +157,7 @@ python -m pytest -q
 - GPU scores: Tom's Hardware GPU benchmarks hierarchy (2026 retest)
 - CPU scores: Tom's Hardware CPU benchmarks hierarchy (2026 refresh)
 - PSU grades: SPL's PSU Tier List (psutierlist.org)
-- SSD tiers: hardware-criteria tiers in the style of the community SSD tier lists (PCIe generation, TLC or QLC, DRAM or HMB)
+- SSD tiers: NewMaxx's SSD spreadsheets (borecraft.com), with hand-written fallback rules
 - Demo prices and scraper reference: [docyx/pc-part-dataset](https://github.com/docyx/pc-part-dataset) (MIT), a July 2025 US snapshot. Rebuild it with `scripts/build_demo.py`.
 
 MIT licensed.

@@ -58,6 +58,13 @@ class Settings:
     browser_channel: str | None = field(default_factory=lambda: os.environ.get("SCRAPER_BROWSER_CHANNEL") or None)
     base_url_override: str | None = field(default_factory=lambda: os.environ.get("PCPP_BASE_URL") or None)
     proxy: str | None = field(default_factory=lambda: os.environ.get("SCRAPER_PROXY") or None)
+    ssd_sheets: list[str] = field(
+        default_factory=lambda: [s.strip() for s in os.environ.get(
+            "SSD_SHEETS",
+            # NewMaxx's current SSD spreadsheet, then the archived one for older drives
+            "1ExFofRZOk9BP2-gp0jtMHPmnStkHlkG_3KmqQNgwyBc,1B27_j9NDPU3cNlj2HKcrfpJKHkOf-Oi1DbuuQva2gT4",
+        ).split(",") if s.strip()]
+    )
     categories: list[str] = field(
         default_factory=lambda: [c.strip() for c in os.environ.get("SCRAPER_CATEGORIES", ",".join(CATEGORIES)).split(",") if c.strip()]
     )

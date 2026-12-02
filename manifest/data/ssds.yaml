@@ -1,4 +1,8 @@
-# SSD tier list for NVMe M.2 2280 drives.
+# Fallback SSD tiers for NVMe M.2 2280 drives.
+#
+# The primary source is NewMaxx's SSD spreadsheets (see SSD_SHEETS and
+# manifest/ssd_sheet.py). These rules only apply to drives the sheets
+# don't list, or when the sheets have never been downloaded.
 #
 # Tiers, using the hardware criteria the common community SSD tier lists use:
 #   S  PCIe 5.0, TLC NAND, DRAM cache. The fastest consumer drives.
@@ -50,7 +54,7 @@ rules:
   - {match: 'Netac NV7000\b(?!-t)', tier: A}
   - {match: 'Sabrent Rocket 4 Plus', tier: A}
   - {match: 'ADATA LEGEND 960|ADATA XPG GAMMIX S70 Blade|ADATA LEGEND 900', tier: A}
-  - {match: 'TEAMGROUP T-FORCE (GA PRO|G70 PRO)|TEAMGROUP T-Force Cardea A440|TEAMGROUP A440\b', tier: A}
+  - {match: 'TEAMGROUP T-FORCE (GA PRO|G70 PRO)|TEAMGROUP T-Force Cardea A440|TEAMGROUP A440\b(?! Lite)', tier: A}
   - {match: 'Fikwot FN955', tier: A}
   - {match: 'Gigabyte AORUS Gen4 7300', tier: A}
   - {match: 'MSI SPATIUM M480 PRO', tier: A}

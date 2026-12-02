@@ -101,6 +101,11 @@ def run_scrape(settings: Settings, db: Database, categories: list[str] | None = 
     """Crawl the given categories. Each category is saved as soon as it finishes."""
     categories = categories or settings.categories
     run_id = db.start_run()
+    try:
+        from .. import ssd_sheet
+        ssd_sheet.refresh(settings.data_dir, settings.ssd_sheets)
+    except Exception as exc:  # never block a price scrape on the spreadsheet
+        log.warning("SSD sheet refresh failed: %s", exc)
     detail: dict[str, dict] = {}
     status = "ok"
     message = ""

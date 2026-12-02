@@ -4,6 +4,7 @@
     python -m manifest scrape [cats..]  run one scrape in the foreground
     python -m manifest demo             load the bundled demo prices
     python -m manifest unmatched        list scraped parts the tier files don't cover
+    python -m manifest sheets           re-download the SSD spreadsheets now
     python -m manifest generate 1500    print a build for a budget (quick test)
 """
 
@@ -23,6 +24,7 @@ def main(argv: list[str] | None = None) -> int:
     sc.add_argument("categories", nargs="*")
     sub.add_parser("demo")
     sub.add_parser("unmatched")
+    sub.add_parser("sheets")
     gen = sub.add_parser("generate")
     gen.add_argument("budget", type=float)
     gen.add_argument("--ram", type=int, default=32)
@@ -50,6 +52,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if result["status"] in ("ok", "partial") else 1
     if args.cmd == "demo":
         print(json.dumps(service.load_demo(), indent=2))
+        return 0
+    if args.cmd == "sheets":
+        print(json.dumps(service.refresh_ssd_sheets(), indent=2))
         return 0
     if args.cmd == "unmatched":
         for category, items in service.unmatched().items():

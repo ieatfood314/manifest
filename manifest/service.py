@@ -12,6 +12,7 @@ from pathlib import Path
 from .config import CATEGORIES, Settings
 from .db import Database
 from .engine import BuildRequest, generate
+from . import ssd_sheet
 from .tiers import Catalog, TierData, build_catalog
 
 log = logging.getLogger("manifest.service")
@@ -30,6 +31,16 @@ class Service:
         self._tiers: TierData | None = None
         self._tiers_mtime: float = 0
         self.scrape_progress: dict = {"running": False, "message": "", "started": None}
+        self.sheet_status: dict = {}
+
+    # ---- SSD spreadsheets ----
+
+    def refresh_ssd_sheets(self, max_age_s: float = 0) -> dict:
+        self.sheet_status = ssd_sheet.refresh(self.settings.data_dir, self.settings.ssd_sheets, max_age_s)
+        return self.sheet_status
+
+    def refresh_ssd_sheets_background(self, max_age_s: float = 12 * 3600) -> None:
+        threading.Thread(target=self.refresh_ssd_sheets, args=(max_age_s,), name="ssd-sheets", daemon=True).start()
 
     # ---- tier data (reloaded when the YAML files change) ----
 
@@ -43,12 +54,13 @@ class Service:
 
     def catalog(self) -> Catalog:
         tiers = self.tiers()
-        key = (self.db.data_version(), self._tiers_mtime)
+        sheets, sheets_mtime = ssd_sheet.load(self.settings.data_dir, self.settings.ssd_sheets)
+        key = (self.db.data_version(), self._tiers_mtime, sheets_mtime)
         with self._lock:
             if self._catalog is None or key != self._catalog_key:
                 started = time.time()
                 products = {c: self.db.products(c) for c in CATEGORIES}
-                self._catalog = build_catalog(tiers, products)
+                self._catalog = build_catalog(tiers, products, sheets if len(sheets) else None)
                 self._catalog_key = key
                 log.info("catalog rebuilt in %.2fs", time.time() - started)
             return self._catalog
@@ -97,7 +109,19 @@ class Service:
             "runs": self.db.recent_runs(8),
             "scrape": self.scrape_progress,
             "schedule": self.settings.scrape_at if self.settings.scheduler_enabled else None,
+            "ssd_sheets": self.ssd_sheet_info(),
         }
+
+    def ssd_sheet_info(self) -> list[dict]:
+        out = []
+        for ref in self.settings.ssd_sheets:
+            path = ssd_sheet.cache_path(self.settings.data_dir, ref)
+            sid = ssd_sheet.sheet_id(ref)
+            info = {"id": sid, "url": f"https://docs.google.com/spreadsheets/d/{sid}/",
+                    "cached_at": path.stat().st_mtime if path.exists() else None,
+                    "last_attempt": self.sheet_status.get(ref)}
+            out.append(info)
+        return out
 
     def unmatched(self) -> dict:
         return self.catalog().unmatched

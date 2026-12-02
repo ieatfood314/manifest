@@ -27,6 +27,7 @@ jobs = ScrapeJobs(service)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    service.refresh_ssd_sheets_background()
     states = service.db.category_states()
     if not states:
         log.info("empty database: loading demo data so the portal works before the first scrape")

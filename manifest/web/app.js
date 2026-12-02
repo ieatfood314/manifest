@@ -252,6 +252,12 @@ async function renderStatus(s) {
       <button type="button" id="btn-unmatched">Show unmatched parts</button>
     </div>
     <table><thead><tr><th>Category</th><th>Source</th><th class="num">Priced</th><th class="num">Usable</th><th>Updated</th></tr></thead><tbody>${rows}</tbody></table>
+    <h3>SSD spreadsheets</h3>
+    <table><thead><tr><th>Sheet</th><th>Cached copy</th><th>Last download</th></tr></thead><tbody>${
+      (s.ssd_sheets || []).map((x, i) => `<tr><td><a class="mono" href="${esc(x.url)}" target="_blank" rel="noopener">${i === 0 ? "current" : "archived"} (${esc(x.id.slice(0, 8))}…)</a></td>
+        <td class="mono ${x.cached_at ? "state-ok" : "state-bad"}">${x.cached_at ? ago(x.cached_at) : "none"}</td>
+        <td class="mono">${esc(x.last_attempt || "not this session")}</td></tr>`).join("")
+    }</tbody></table>
     <h3>Recent scrapes</h3>
     <table><thead><tr><th>Started</th><th>Status</th><th>Result</th></tr></thead><tbody>${runs}</tbody></table>
     <div id="unmatched-box"></div>`;
